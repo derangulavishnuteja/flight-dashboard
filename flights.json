@@ -1,0 +1,14 @@
+{
+  "flights": {
+    "AI101": { "from": "Delhi", "to": "Mumbai", "status": "On Time", "departure": "10:00 AM" },
+    "BA202": { "from": "London", "to": "Paris", "status": "Delayed", "departure": "12:30 PM" },
+    "EK303": { "from": "Dubai", "to": "New York", "status": "On Time", "departure": "08:45 PM" },
+    "LH404": { "from": "Frankfurt", "to": "Tokyo", "status": "Delayed", "departure": "03:15 PM" },
+    "AF505": { "from": "Paris", "to": "Rome", "status": "On Time", "departure": "06:30 AM" },
+    "QF606": { "from": "Sydney", "to": "Singapore", "status": "On Time", "departure": "09:50 AM" },
+    "SQ707": { "from": "Singapore", "to": "London", "status": "Delayed", "departure": "11:20 PM" },
+    "UA808": { "from": "Chicago", "to": "Los Angeles", "status": "On Time", "departure": "01:10 PM" },
+    "DL909": { "from": "Atlanta", "to": "Paris", "status": "Delayed", "departure": "07:45 PM" },
+    "EK010": { "from": "Dubai", "to": "Sydney", "status": "On Time", "departure": "04:30 AM" }
+  }
+}

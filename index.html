@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flight Status Tracker</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+
+<!-- Firebase Config -->
+<script src="firebase-config.js"></script>
+
+<!-- Main Script -->
+<script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- ✅ HEADER (USER + LOGOUT) -->
+<div class="top-bar">
+
+    <div class="title">
+        Airport Operations Dashboard
+    </div>
+
+    <div class="right-section">
+        <div id="clock"></div>
+
+        <div class="user-info">
+            <span id="username">Welcome</span>
+        </div>
+
+        <button onclick="logout()" class="logout-btn">
+            Logout
+        </button>
+    </div>
+
+</div>
+
+
+<!-- ✈️ BACKGROUND VIDEO -->
+<video autoplay muted loop id="bg-video">
+<source src="https://res.cloudinary.com/drvtskvud/video/upload/v1774148906/13039526_2160_3840_16fps_yrvagq.mp4" type="video/mp4">
+</video>
+
+<!-- LOADER -->
+<div id="loader">
+<div class="spinner"></div>
+</div>
+
+<!-- ✅ DASHBOARD BAR -->
+<div class="dashboard-bar">
+<h1 class="top-center"></h1>
+
+<div class="clock-box">
+    <div id="time"></div>
+    <div id="date"></div>
+</div>
+
+</div>
+
+<!-- DASHBOARD CONTAINER -->
+<div class="main-container">
+
+<!-- SEARCH BAR -->
+<div class="search-bar">
+<input type="text" id="flightNumber" placeholder="Enter Flight Number">
+<button onclick="searchFlight()">Search</button>
+<button onclick="resetTable()">Show All</button>
+</div>
+
+<!-- DASHBOARD CARDS -->
+<div class="dashboard-cards">
+
+<div class="card total">
+<h3>Total Flights</h3>
+<p id="totalFlights">0</p>
+</div>
+
+<div class="card ontime">
+<h3>On Time</h3>
+<p id="onTime">0</p>
+</div>
+
+<div class="card delayed">
+<h3>Delayed</h3>
+<p id="delayed">0</p>
+</div>
+
+<div class="card cancelled">
+<h3>Cancelled</h3>
+<p id="cancelled">0</p>
+</div>
+
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" class="admin-panel" style="display:none;">
+
+<h3>Admin Controls</h3>
+
+<button onclick="showAddRow()">Add Flight</button>
+<button id="refreshBtn">Refresh</button>
+
+</div>
+
+<!-- TABLE -->
+<div class="table-box">
+
+<table id="flightTable">
+
+<thead>
+<tr>
+<th>FLIGHT NO</th>
+<th>FLIGHT NAME</th>
+<th>FROM</th>
+<th>TO</th>
+<th>START TIME</th>
+<th>ARRIVAL TIME</th>
+<th>STATUS</th>
+
+<!-- ✅ NEW GATE COLUMN -->
+<th>GATE</th>
+
+<th id="actionHeader" style="display:none;">ACTIONS</th>
+<th>DATE</th>
+</tr>
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+
+<!-- AUTH CHECK -->
+<script>
+window.addEventListener("load", () => {
+
+auth.onAuthStateChanged(user => {
+
+hideLoader();
+
+if (!user) {
+window.location.href = "login.html";
+}
+
+});
+
+});
+</script>
+
+<!-- ✏️ EDIT MODAL -->
+<div id="editModal" class="modal">
+
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+
+    <h2>Edit Flight</h2>
+
+    <input type="text" id="editFlightName" placeholder="Flight Name">
+    <input type="text" id="editOrigin" placeholder="From">
+    <input type="text" id="editDestination" placeholder="To">
+    <input type="text" id="editDeparture" placeholder="Departure Time">
+    <input type="text" id="editArrival" placeholder="Arrival Time">
+    
+    <!-- ✅ NEW GATE INPUT -->
+    <input type="text" id="editGate" placeholder="Gate (Ex: T1-A5)">
+    
+    <input type="date" id="editDate">
+    <input type="text" id="editStatus" placeholder="Status">
+
+    <button onclick="updateFlight()">Update</button>
+  </div>
+
+</div>
+
+</body>
+</html>
